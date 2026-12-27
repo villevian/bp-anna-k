@@ -2,8 +2,8 @@
 <html lang="uk"><head><meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>English for QA у фразах</title>
-<meta name="claude:search" content="Тренажер англійської лексики для QA: слова вчаться у колокаціях, а не поодинці. Студентка відмічає фрази у картках, збирає набір до 10–15 і повторює їх через 1, 3, 7, 14 і 30 днів; кожне повторення — вищий рівень таксономії Блума. Світлі пастельні картки, сходинки прогресу. Flashcards, spaced repetition, collocations, word family.">
+<title>Робоча англійська у фразах</title>
+<meta name="claude:search" content="Тренажер робочої англійської: вісім ситуацій по десять фраз і картки за темами. Студентка відмічає фрази у картках, збирає набір до 10–15 і повторює їх через 1, 3, 7, 14 і 30 днів; кожне повторення — вищий рівень таксономії Блума. Світлі пастельні картки, сходинки прогресу. Flashcards, spaced repetition, collocations, word family.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#35202c;--mut:#75616c;--line:#ead9e1;--rose:#9c3f68;--soft:#fdf0f5;--mid:#f8dbe7;--ok:#256b3c;--okb:#e4f5e6;--no:#a03030;--nob:#fdeaea;--en:Literata,Georgia,serif}
@@ -46,13 +46,14 @@ ul.set button{border:0;background:none;padding:0;width:44px;flex:none;font-size:
 .card:hover{background:var(--b)}.card .en{font-size:21px;font-weight:700;color:var(--c);line-height:1.2}.card .cnt{margin-top:auto;font-size:14px;padding-top:8px}
 .bare{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.bare button{min-height:40px;padding:4px 12px;border-radius:10px;font-family:var(--en);background:var(--a)}
 .tray{position:sticky;bottom:12px;background:var(--ink);color:#fff;border-radius:16px;padding:10px 12px 10px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:22px}
+.md[aria-pressed=true]{background:var(--ink);color:#fff}
 /* dialog */
 dialog{border:0;border-radius:20px;padding:0;width:min(720px,calc(100vw - 20px));max-height:92vh;color:var(--ink);background:#fff}dialog::backdrop{background:#35202c88}
 .dh{background:var(--b);color:var(--c);padding:20px 22px;position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;gap:12px}.dh .en{font-size:30px;font-weight:700;line-height:1.1}
 .db{padding:18px 22px 24px;display:grid;gap:20px}
 .ph{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 8px;padding:12px 10px;border-radius:14px;cursor:pointer}.ph:hover{background:var(--a)}.ph.on{background:var(--a);box-shadow:inset 0 0 0 2px var(--c)}
 .ph input{width:26px;height:26px;margin:2px 8px;accent-color:var(--rose)}.ph .en{font-size:19px;font-weight:700}.dh button{align-self:start;flex:none}.ph+.ph{margin-top:8px}mark{background:var(--b,#f8dbe7);color:inherit;border-radius:4px;padding:0 3px}
-.know{grid-column:2}dl{margin:8px 0 0;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:6px 16px}dt{font-family:var(--en);font-weight:700}dd{margin:0}
+.know{grid-column:2;min-height:32px!important;padding:2px 0!important}.know .en{font-size:15px!important}dl{margin:8px 0 0;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:6px 16px}dt{font-family:var(--en);font-weight:700}dd{margin:0}
 .nb{background:var(--a);border-radius:12px;padding:12px 16px}
 form.own{display:grid;gap:8px}
 /* session */
@@ -72,7 +73,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 8px 
 footer{border-top:1px solid var(--line);padding:16px 0;font-size:14px;color:var(--mut)}
 @media(max-width:640px){.lead{grid-template-columns:minmax(0,1fr)}header h1{flex-basis:100%}nav{width:100%}nav button{flex:1;padding:10px 4px}.stairs{gap:3px}.stairs div{padding:8px 4px;text-align:center}.stairs b{font-size:24px}.stairs span{font-size:13px;font-weight:500;overflow-wrap:anywhere;hyphens:auto}.stairs small{display:none}.dh .en{font-size:25px}.ph .en{font-size:17px}}
 </style></head><body>
-<header><div class="in"><h1>English for QA у фразах</h1><nav aria-label="Розділи"><button data-go="today">Сьогодні</button><button data-go="cards">Картки</button><button data-go="stats">Прогрес</button></nav><span id="sync" class="sm mut" role="status"></span></div></header>
+<header><div class="in"><h1>Робоча англійська у фразах</h1><nav aria-label="Розділи"><button data-go="today">Сьогодні</button><button data-go="cards">Картки</button><button data-go="stats">Прогрес</button></nav><span id="sync" class="sm mut" role="status"></span></div></header>
 <main><div class="in" id="app"><p>Завантажую картки…</p></div></main>
 <footer><div class="in">Valentyna Hordiienko · Middle Learning Architect</div></footer>
 <dialog id="dlg" aria-label="Картка"></dialog>
