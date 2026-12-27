@@ -1,6 +1,8 @@
 {
 const {names,cards,deck,sits}=window.DATA, app=document.getElementById('app'), dlg=document.getElementById('dlg');
 // ---- хто вчиться: код приходить у посиланні (#k=…), у коді сторінки його немає
+// #view — перегляд для викладачки: код студентки забуваємо, у базу нічого не пишемо
+if(location.hash==='#view'){try{localStorage.removeItem('qa-code')}catch{}}
 let CODE='';{const m=location.hash.match(/^#k=([0-9a-f]{16,64})$/);try{if(m){localStorage.setItem('qa-code',m[1]);history.replaceState(null,'',location.pathname)}CODE=m?m[1]:localStorage.getItem('qa-code')||''}catch{CODE=m?m[1]:''}}
 const KEY='qa-phrases-v1'+(CODE?'.'+CODE.slice(0,8):'');
 const SB='https://zuegojpfhgigsvyrnymt.supabase.co/rest/v1/rpc/',SBK='sb_publishable__Xn8xRhne9Hp2ckaXu6xCQ_MOe52bng',LESSON='QA vocabulary · phrases trainer';
@@ -43,7 +45,7 @@ const pack=()=>{const n=Array(7).fill(0);live().forEach(id=>n[S.it[id].st]++);co
 const flush=async keep=>{clearTimeout(tm);if(!CODE||!dirty)return;if(!loaded)return pull();if(busy){tm=setTimeout(flush,1500);return}
  busy=true;dirty=false;try{const b=pack();await rpc('save_hw',b,keep&&JSON.stringify(b).length<6e4);status('Збережено')}catch{dirty=true;status('Немає зв’язку. Збережу, щойно з’явиться');tm=setTimeout(flush,15000)}busy=false};
 const push=()=>{if(!CODE)return;dirty=true;clearTimeout(tm);tm=setTimeout(flush,1200)};
-const pull=async()=>{if(!CODE)return status('Без збереження в базі');status('Завантажую прогрес…');
+const pull=async()=>{if(!CODE)return status('Режим перегляду: у базу не зберігається');status('Завантажую прогрес…');
  try{const d=(await rpc('get_my_hw',{p_code:CODE,p_lesson:LESSON}))?.[0];if(!d){status('Посилання не розпізнано. Напиши викладачці');return}
   loaded=true;note=d.teacher_comment||'';const o=d.answers&&d.answers._state;if(valid(o)){S=merge(S,{...EMPTY(),...o});S.own.forEach(addOwn);local()}
   status('Збережено');if(!['ses','done','talk'].includes(view)&&!dlg.open)go(view);if(S.ts&&(!o||S.ts>o.ts))dirty=true;if(dirty)flush()}
