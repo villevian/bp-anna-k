@@ -142,13 +142,13 @@ function openCard(id){const c=C.get(id);cur=()=>openCard(id);
  const own=S.own.filter(o=>o.w===c.h).map(o=>o.id);
  dlg.innerHTML=`<div class="t${c.t}"><div class="dh"><div><div class="en">${esc(c.h)}</div><div>${esc(c.ipa)}, ${esc(c.pos)}</div><div><b>${esc(c.uk)}</b></div></div><button data-act="close" aria-label="Закрити">×</button></div><div class="db">
  <p>${esc(c.en)}</p>${c.n?`<p class="nb">${esc(c.n)}</p>`:''}
- <div><h3>Познач фрази, які вчитимеш</h3><p class="full sm" role="status" style="color:var(--no)"></p>${[...c.c.map(x=>x[3]),...own].map(phHtml).join('')}</div>
+ <div><h3>Познач фрази, які вчитимеш</h3><p class="full sm" role="status" style="color:var(--no)"></p>${[...c.c.map(x=>x[3]),...own].map(i=>phHtml(i)).join('')}</div>
  ${c.f.length?`<div><h3>Сім'я слова</h3><dl>${c.f.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[3])} <span class="mut sm">${esc(f[1])} ${esc(f[2])}</span></dd>`).join('')}</dl></div>`:''}
  ${c.s.length?`<div><h3>Близькі слова: у чому різниця</h3><dl>${c.s.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join('')}</dl></div>`:''}
  ${c.words.length>1?`<p class="sm mut">Сюди зібрано ${pl(c.words.length,'окрему картку','окремі картки','окремих карток')} з колоди: ${c.words.map(esc).join(', ')}.</p>`:''}
  ${ownForm(c.h,c.t)}</div></div>`;if(!dlg.open)dlg.showModal()}
 function openBare(i){const b=bare.find(x=>x.i===i);cur=()=>openBare(i);const own=S.own.filter(o=>o.w===b.w).map(o=>o.id);
- dlg.innerHTML=`<div class="t${b.t}"><div class="dh"><div><div class="en">${esc(b.forms||b.w)}</div><div>${esc(b.ipa)}</div><div><b>${esc(b.uk)}</b></div></div><button data-act="close" aria-label="Закрити">×</button></div><div class="db"><p class="full" role="status" style="color:var(--no)"></p>${own.map(phHtml).join('')}${ownForm(b.w,b.t)}<p class="sm mut">Де взяти фразу: з тікета, зі Slack, з уроку або зі словника колокацій. Якщо не впевнена, покажи на уроці.</p></div></div>`;if(!dlg.open)dlg.showModal()}
+ dlg.innerHTML=`<div class="t${b.t}"><div class="dh"><div><div class="en">${esc(b.forms||b.w)}</div><div>${esc(b.ipa)}</div><div><b>${esc(b.uk)}</b></div></div><button data-act="close" aria-label="Закрити">×</button></div><div class="db"><p class="full" role="status" style="color:var(--no)"></p>${own.map(i=>phHtml(i)).join('')}${ownForm(b.w,b.t)}<p class="sm mut">Де взяти фразу: з тікета, зі Slack, з уроку або зі словника колокацій. Якщо не впевнена, покажи на уроці.</p></div></div>`;if(!dlg.open)dlg.showModal()}
 
 // ================= ЗАНЯТТЯ
 let Q=[],qi=0,done=0,T=null,res={};
